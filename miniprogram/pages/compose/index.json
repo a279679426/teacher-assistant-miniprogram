@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "随手记",
+  "usingComponents": { "processing-state": "/components/processing-state/index" }
+}

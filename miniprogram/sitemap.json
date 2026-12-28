@@ -1,0 +1,1 @@
+{ "desc": "教师私人工作空间，不参与微信搜索索引", "rules": [{ "action": "disallow", "page": "*" }] }

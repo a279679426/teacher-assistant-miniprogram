@@ -1,0 +1,14 @@
+node_modules/
+project.private.config.json
+.DS_Store
+.env
+.env.*
+!.env.example
+artifacts/
+coverage/
+cloudfunctions/**/node_modules/
+miniprogram/miniprogram_npm/
+miniprogram/config.ai-test.js
+__pycache__/
+.venv/
+

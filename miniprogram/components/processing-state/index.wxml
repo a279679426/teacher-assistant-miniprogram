@@ -1,0 +1,12 @@
+<view class="processing" aria-role="status">
+  <view class="processing-main">
+    <view class="paper {{kind === 'scan' ? 'paper-scan' : 'paper-write'}}" aria-hidden="{{true}}">
+      <view class="paper-fold"></view><view class="paper-line line-one"></view><view class="paper-line line-two"></view><view class="paper-line line-three"></view>
+      <view wx:if="{{kind === 'scan'}}" class="scan-beam"></view>
+      <view wx:else class="writing-dot"></view>
+    </view>
+    <view class="processing-copy"><view class="processing-title">{{title}}</view><view class="processing-detail">{{detail}}</view></view>
+  </view>
+  <view class="processing-footer"><view class="stage"><view class="activity-dot"></view><text>{{label}}</text></view><text class="elapsed">{{elapsed ? '已等待 ' + elapsed + ' 秒' : '处理中'}}</text></view>
+  <view wx:if="{{slow}}" class="slow-note">这次处理稍慢，仍在等待服务返回，请勿重复提交。</view>
+</view>

@@ -1,0 +1,25 @@
+{
+  "name": "teacher-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "拾光教师助手微信小程序",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check.js",
+    "sync:shared": "node scripts/sync-shared.js",
+    "test:flows": "node --test tests/flows.test.js",
+    "dev": "node scripts/dev-api.js",
+    "ai:test:on": "node scripts/test-ai-config.js on",
+    "ai:test:off": "node scripts/test-ai-config.js off",
+    "test:direct-ai": "node scripts/check-direct-ai.js",
+    "test:semantic": "node scripts/check-semantics.js",
+    "config:init": "node scripts/init-config.js",
+    "models": "node scripts/check-model.js --models",
+    "test:model": "node scripts/check-model.js",
+    "ocr:setup": "python3 scripts/setup-ocr.py",
+    "ocr:start": "python3 scripts/ocr-service.py",
+    "ocr:status": "python3 scripts/ocr-service.py --status",
+    "test:ocr": "node scripts/check-ocr.js",
+    "test:ocr-model": "node scripts/check-ocr.js --with-model"
+  }
+}

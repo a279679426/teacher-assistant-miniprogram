@@ -1,0 +1,3 @@
+# 固定已确认支持predict()/rec_texts接口的3.x版本，避免跨大版本变更。
+paddlepaddle==3.2.2
+paddleocr==3.3.2

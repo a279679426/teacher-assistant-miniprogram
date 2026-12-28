@@ -1,0 +1,25 @@
+<view class="page">
+  <view class="between"><text class="eyebrow">拾光 / TEACHER'S JOURNAL</text><text class="mode-dot">本机保存</text></view>
+  <view class="date-line">{{dateLabel}}</view>
+  <view class="between"><view><view class="title">老师，今天也辛苦了</view><view class="subtitle">把琐事放下，把成长留下。</view></view><view class="leaf">✦</view></view>
+  <picker wx:if="{{cls}}" range="{{classes}}" range-key="name" value="{{classIndex}}" bindchange="pickClass"><view class="class-picker">{{cls.name}} <text wx:if="{{demo}}" class="demo-tag">示例</text><text class="arrow">⌄</text></view></picker>
+  <view wx:else class="notice green" bindtap="classes">先建立班级，开始收集属于你们的成长故事 →</view>
+  <view class="hero" bindtap="compose">
+    <view class="hero-label">给忙碌的一天，留一点从容</view><view class="hero-title"><view>每个小小进步，</view><view>都值得被看见。</view></view>
+    <view class="hero-bottom"><text>说句话，记个事，留住一个瞬间</text><view class="hero-plus">＋</view></view><view class="hero-orbit"></view>
+  </view>
+  <view class="metrics"><view><text class="metric-value">{{pending}}</text><text class="muted"> 待完成事项</text></view><view class="metric-divider"></view><view><text class="metric-value">{{recordCount}}</text><text class="muted"> 今日成长记录</text></view></view>
+  <view wx:if="{{demo}}" class="notice">当前是虚构示例数据。<text class="link" bindtap="classes">建立自己的班级 →</text></view>
+  <view wx:if="{{overdue}}" class="notice" bindtap="showOverdue">还有 {{overdue}} 条过去日期的事项未完成，点此查看 →</view>
+  <view class="between section"><text>日程安排</text><text class="link" bindtap="newTask">＋ 新建事项</text></view>
+  <view class="between week-nav"><view class="week-arrow" data-days="-7" bindtap="changeWeek">‹ 上周</view><picker mode="date" value="{{selectedDate}}" bindchange="changeDate"><text class="link">{{selectedDate}} ⌄</text></picker><view class="week-arrow" data-days="7" bindtap="changeWeek">下周 ›</view></view>
+  <view class="week"><view wx:for="{{week}}" wx:key="key" class="day {{selectedDate === item.key ? 'selected' : ''}}" data-date="{{item.key}}" bindtap="pickDate"><text class="weekday">{{item.label}}</text><text class="day-number">{{item.day}}</text><view class="today-dot {{item.today ? 'visible' : ''}}"></view></view></view>
+  <view class="between task-section"><text class="muted">{{selectedDate === today ? '今天' : selectedDate}} · {{tasks.length}} 项安排</text><text wx:if="{{selectedDate !== today}}" class="link" bindtap="backToday">回到今天</text><text wx:else class="muted small">北京时间</text></view>
+  <view wx:for="{{tasks}}" wx:key="id" class="card task-row {{item.done ? 'completed' : ''}}">
+    <view class="check {{item.done ? 'checked' : ''}}" data-id="{{item.id}}" catchtap="toggleTask">{{item.done ? '✓' : ''}}</view>
+    <view class="grow" data-id="{{item.id}}" bindtap="openTask"><view class="task-title">{{item.title}}</view><view class="task-meta">{{item.time}} <text wx:if="{{item.location}}"> · {{item.location}}</text></view><view class="between"><text class="pill {{item.kind === 'deadline' ? 'warm' : ''}}">{{item.typeLabel}}</text><text class="muted small">{{item.done ? '已完成' : item.reminderLabel}}</text></view></view>
+  </view>
+  <view wx:if="{{!tasks.length}}" class="card empty" bindtap="newTask"><view class="empty-mark">◷</view><view>这一天暂时没有安排</view><text class="link">添加一件事，或粘贴学校通知</text></view>
+  <block wx:if="{{showHints && hints.length}}"><view class="between section"><text>今天，也看看他们</text><text class="muted small">可选观察提示</text></view><view class="card"><view class="muted">从记录较少的孩子开始，留意一个小瞬间就好。</view><view class="hint-list"><view wx:for="{{hints}}" wx:key="id" class="hint" data-id="{{item.id}}" bindtap="openStudent"><view class="avatar {{index === 1 ? 'warm' : ''}}">{{item.initial}}</view><view class="hint-name">{{item.name}}</view><view class="muted small">{{item.last ? '最近' + item.days + '天前' : '还没有记录'}}</view></view></view></view></block>
+  <view class="footer-note">记录不必完整，真实就很珍贵。</view>
+</view>

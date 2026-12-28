@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="拾光教师助手：书页间生长的新芽与一颗星光">
+  <rect width="512" height="512" fill="#285B45"/>
+  <path d="M256 274V197" fill="none" stroke="#C5D9AC" stroke-width="15" stroke-linecap="round"/>
+  <path d="M253 222C211 224 185 196 189 164C226 155 256 182 253 222Z" fill="#B9D19C"/>
+  <path d="M257 199C257 164 281 141 316 147C320 178 293 204 257 199Z" fill="#E2EBCC"/>
+  <path d="M351 109C354 131 362 139 383 142C362 145 354 153 351 175C348 153 340 145 319 142C340 139 348 131 351 109Z" fill="#E5C58A"/>
+  <path d="M127 249C173 237 217 243 248 268V379C216 356 171 349 127 361Z" fill="#F7F4E5"/>
+  <path d="M264 268C295 243 339 237 385 249V361C341 349 296 356 264 379Z" fill="#DCE8C8"/>
+  <path d="M151 282C178 278 202 281 224 291M151 311C178 307 202 311 224 320" fill="none" stroke="#B0C19E" stroke-width="9" stroke-linecap="round"/>
+  <path d="M288 291C310 281 334 278 361 282M288 320C310 311 334 307 361 311" fill="none" stroke="#90AA7B" stroke-width="9" stroke-linecap="round"/>
+</svg>

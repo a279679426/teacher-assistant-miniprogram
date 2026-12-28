@@ -1,0 +1,34 @@
+{
+  "entryPagePath": "pages/today/index",
+  "pages": [
+    "pages/today/index",
+    "pages/compose/index",
+    "pages/students/index",
+    "pages/settings/index",
+    "pages/student/index",
+    "pages/task/index",
+    "pages/classes/index"
+  ],
+  "window": {
+    "navigationBarTitleText": "拾光教师助手",
+    "navigationBarBackgroundColor": "#f7f8f4",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8f4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#92988d",
+    "selectedColor": "#285b45",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/today/index", "text": "今天", "iconPath": "assets/today.png", "selectedIconPath": "assets/today-active.png" },
+      { "pagePath": "pages/compose/index", "text": "随手记", "iconPath": "assets/compose.png", "selectedIconPath": "assets/compose-active.png" },
+      { "pagePath": "pages/students/index", "text": "学生", "iconPath": "assets/students.png", "selectedIconPath": "assets/students-active.png" },
+      { "pagePath": "pages/settings/index", "text": "我的", "iconPath": "assets/settings.png", "selectedIconPath": "assets/settings-active.png" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

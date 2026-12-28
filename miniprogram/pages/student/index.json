@@ -1,0 +1,4 @@
+{
+  "navigationBarTitleText": "学生成长记录",
+  "usingComponents": { "processing-state": "/components/processing-state/index" }
+}

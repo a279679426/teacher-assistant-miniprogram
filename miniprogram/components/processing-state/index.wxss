@@ -1,0 +1,19 @@
+:host { display: block; }
+.processing { padding: 28rpx; margin: 24rpx 0; border: 1rpx solid #d8e4d0; border-radius: 28rpx; background: #f1f6eb; color: #304333; animation: processing-enter .2s ease-out; }
+.processing-main { display: flex; align-items: center; gap: 24rpx; }
+.paper { position: relative; width: 66rpx; height: 82rpx; flex-shrink: 0; overflow: hidden; border: 2rpx solid #94b183; border-radius: 10rpx; background: #fcfef9; }
+.paper-fold { position: absolute; top: 0; right: 0; width: 15rpx; height: 15rpx; border-left: 2rpx solid #94b183; border-bottom: 2rpx solid #94b183; border-radius: 0 0 0 5rpx; background: #dfebd5; }
+.paper-line { position: absolute; left: 12rpx; height: 4rpx; border-radius: 4rpx; background: #b8cbaa; }
+.line-one { top: 24rpx; width: 30rpx; }.line-two { top: 39rpx; width: 40rpx; }.line-three { top: 54rpx; width: 24rpx; }
+.scan-beam { position: absolute; top: 12rpx; left: 5rpx; right: 5rpx; height: 3rpx; background: #557d46; box-shadow: 0 0 14rpx 4rpx #a7c48b; animation: paper-scan 1.7s ease-in-out infinite alternate; }
+.paper-write .paper-line { transform-origin: left center; animation: paper-write 2s ease-in-out infinite; }.paper-write .line-two { animation-delay: .2s; }.paper-write .line-three { animation-delay: .4s; }
+.writing-dot { position: absolute; right: 11rpx; bottom: 10rpx; width: 9rpx; height: 9rpx; border-radius: 50%; background: #5a804a; animation: activity-pulse 1.3s ease-in-out infinite; }
+.processing-copy { flex: 1; min-width: 0; }.processing-title { font-size: 28rpx; font-weight: 600; line-height: 1.55; }.processing-detail { margin-top: 8rpx; color: #718267; font-size: 23rpx; line-height: 1.7; }
+.processing-footer { display: flex; align-items: center; justify-content: space-between; gap: 12rpx; padding-top: 20rpx; margin-top: 22rpx; border-top: 1rpx solid #dce6d4; font-size: 21rpx; color: #69805d; }
+.stage { display: flex; align-items: center; gap: 10rpx; }.activity-dot { width: 9rpx; height: 9rpx; flex-shrink: 0; border-radius: 50%; background: #648d50; animation: activity-pulse 1.4s ease-in-out infinite; }.elapsed { color: #829279; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.slow-note { margin-top: 18rpx; color: #7d805c; font-size: 22rpx; line-height: 1.7; }
+@keyframes paper-scan { from { transform: translateY(0); } to { transform: translateY(48rpx); } }
+@keyframes paper-write { 0%, 100% { transform: scaleX(.4); opacity: .55; } 50% { transform: scaleX(1); opacity: 1; } }
+@keyframes activity-pulse { 0%, 100% { opacity: .4; } 50% { opacity: 1; } }
+@keyframes processing-enter { from { opacity: 0; transform: translateY(8rpx); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .processing, .scan-beam, .paper-write .paper-line, .writing-dot, .activity-dot { animation: none; } }

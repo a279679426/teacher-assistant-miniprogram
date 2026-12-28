@@ -1,0 +1,13 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { readConfig } = require('../cloudfunctions/teacherAssistant/runtime-config');
+const target = path.join(__dirname, '../miniprogram/config.ai-test.js');
+const enabled = process.argv[2] === 'on';
+if (!['on', 'off'].includes(process.argv[2])) throw new Error('请指定on或off');
+const env = readConfig();
+if (enabled && !env.AI_API_KEY) throw new Error('后端.env.local尚未配置AI_API_KEY');
+if (enabled && env.AI_API_URL !== 'https://apihub.agnes-ai.com/v1/chat/completions') throw new Error('临时直连仅支持既有Agnes接口');
+const config = { enabled, apiUrl: 'https://apihub.agnes-ai.com/v1/chat/completions', model: env.AI_MODEL || 'agnes-3.0-flash', apiKey: enabled ? env.AI_API_KEY : '', timeoutMs: Number(env.AI_TIMEOUT_MS || 45000) };
+fs.writeFileSync(target, '// 仅开发版/体验版临时使用；此文件含可提取的Key，不要公开分享。\nmodule.exports = ' + JSON.stringify(config, null, 2) + ';\n', { mode: 0o600 });
+fs.chmodSync(target, 0o600);
+console.log(enabled ? '已启用Agnes临时直连，Key已写入本地测试配置（未输出）。需配置微信request合法域名并重新上传体验版。' : '已关闭临时直连，并从小程序测试配置中移除Key。旧体验包需更新，旧Key如需失效应在Agnes平台撤销。');
