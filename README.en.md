@@ -1,17 +1,29 @@
-# teacher-assistant-miniprogram
+# Teacher Assistant for WeChat
 
-English · [简体中文](README.md)
+[简体中文](README.md) · **English**
 
-**WeChat teacher assistant with OCR and cloud functions.**
+Turn classroom notices into tasks and calendar entries in WeChat. Explore a fictional class first, then connect OCR and language services.
 
-Open the mini program with a synthetic data set and optional cloud OCR configuration.
+```mermaid
+flowchart LR
+  A["Class notice"] --> B["Text or OCR"] --> C["Review draft"] --> D["Calendar and tasks"]
+```
 
-## Getting started
+## Quick start
 
-Import the mini program in WeChat DevTools using the documented settings. See the cloud function and OCR service directories.
+Use Node.js at the project root to initialize missing configuration and run the workflow tests in a simulated WeChat environment.
 
-See the [project setup and source notes](README.md) for its configuration and runtime details.
+```sh
+npm run config:init
+npm run test:flows
+```
 
-## Project entry point
+After the 15 workflow tests pass, import the repository root in WeChat DevTools. Open Today, add an event for next week and find it in the calendar before returning to today.
 
-[project.config.json](project.config.json)
+## Usage notes
+
+The tests use fixed drafts. On-device AI extraction, OCR and subscription reminders require separate service setup. Keep keys on the server and use fictional student records.
+
+## Files and resources
+
+[project.config.json](project.config.json) · [miniprogram/pages](miniprogram/pages) · [tests/flows.test.js](tests/flows.test.js) · [docs/云开发部署说明.md](docs/%E4%BA%91%E5%BC%80%E5%8F%91%E9%83%A8%E7%BD%B2%E8%AF%B4%E6%98%8E.md)
