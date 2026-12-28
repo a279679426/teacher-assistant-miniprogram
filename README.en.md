@@ -1,6 +1,8 @@
 # Teacher Assistant for WeChat
 
-[简体中文](README.md) · **English**
+[简体中文](README.md) · **English** · [Project details](https://a279679426.github.io/en/teacher-assistant-miniprogram.html)
+
+## How can teachers turn a class notice into calendar tasks in a WeChat Mini Program?
 
 Turn classroom notices into tasks and calendar entries in WeChat. Explore a fictional class first, then connect OCR and language services.
 
@@ -21,6 +23,8 @@ npm run test:flows
 After the 15 workflow tests pass, import the repository root in WeChat DevTools. Open Today, add an event for next week and find it in the calendar before returning to today.
 
 ## Usage notes
+
+15 simulated tests passed after initializing the configuration.
 
 The tests use fixed drafts. On-device AI extraction, OCR and subscription reminders require separate service setup. Keep keys on the server and use fictional student records.
 
